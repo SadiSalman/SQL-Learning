@@ -44,3 +44,28 @@ SELECT first_name,
 	LEN(FIRST_NAME) AS Name_Length
 FROM customers;
 
+--LEFT n RIGHT
+--Retrieve the first two characters of each first name
+SELECT 
+    first_name,
+    LEFT(TRIM(first_name), 2) AS first_2_chars
+FROM customers
+
+--Retrieve the last two characters of each first name
+SELECT 
+    first_name,
+    RIGHT(first_name, 2) AS last_2_chars
+FROM customers
+
+--SUBSTRING
+--Retrieve a list of customers' first names after removing the first character
+SELECT 
+    first_name,
+    SUBSTRING(TRIM(first_name), 2, LEN(first_name)) AS trimmed_name
+FROM customers	
+
+--Nesting
+SELECT
+first_name, 
+UPPER(LOWER(first_name)) AS nesting
+FROM customers
